@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Pathfinder Pro — Multi-Floor School Navigator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="card header">
+        <div>
+          <span class="eyebrow">SMART SCHOOL NAVIGATION</span>
+          <h1>Campus Pathfinder Pro</h1>
+        </div>
+        <div class="controls">
+          <select id="start-select"></select>
+          <span>→</span>
+          <select id="goal-select"></select>
+          <select id="algo-select">
+            <option value="astar">A* Heuristic</option>
+            <option value="dijkstra">Dijkstra Exact</option>
+          </select>
+          <label class="toggle">
+            <input id="accessible-toggle" type="checkbox" />
+            <span>Wheelchair Accessible</span>
+          </label>
+          <button id="exit-btn" type="button" class="danger-btn">Nearest Exit</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card map-card">
+          <div class="map-bar">
+            <div class="floor-tabs">
+              <button type="button" class="tab-btn active" data-floor="all">All Floors</button>
+              <button type="button" class="tab-btn" data-floor="1">Floor 1 (Ground)</button>
+              <button type="button" class="tab-btn" data-floor="2">Floor 2 (STEM/Lib)</button>
+            </div>
+            <span id="route-summary" class="summary-pill">Select origin and destination</span>
+          </div>
+          <svg id="campus-map" viewBox="0 0 820 530"></svg>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card">
+            <h2>Turn-by-Turn Directions</h2>
+            <ol id="directions-list" class="directions"></ol>
+          </section>
+          <section class="card">
+            <h2>Room &amp; Building Directory</h2>
+            <input id="dir-search" type="search" placeholder="Search room, lab, or building..." />
+            <div id="dir-list" class="dir-list"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
